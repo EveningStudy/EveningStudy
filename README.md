@@ -66,6 +66,7 @@ Hi there! 👋 I'm Zixin, but feel free to call me Chris. I'm a first-year **MEn
 | Project | What it is |
 | --- | --- |
 | [tailclip](https://github.com/EveningStudy/tailclip) | Private clipboard across Windows, iPhone, iPad and Mac over your own Tailscale network: single-file Python relay, no dependencies |
+| [agent-quota](https://github.com/EveningStudy/agent-quota) | Local quota collector for Claude Code, Codex, Antigravity, Kiro and Devin: zero-dependency Python companion feeding Verre |
 | [cat-dog-breed-classifier](https://github.com/EveningStudy/cat-dog-breed-classifier) | Cat and dog breed classifier: PyTorch training, ONNX Runtime inference and a Flask web app showing the top 5 results |
 | [image-text-redactor](https://github.com/EveningStudy/image-text-redactor) | Finds the text in an image and pixelates all of it, or only the blocks you click |
 | [qian-estate](https://github.com/EveningStudy/qian-estate) | Property collaboration platform: WeChat mini-programs for owners and agents, with an admin console and server |
