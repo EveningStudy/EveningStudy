@@ -38,11 +38,11 @@ Hi there! 👋 I'm Zixin, but feel free to call me Chris. I'm a first-year **MEn
 <table>
   <tr>
     <td valign="top" width="33%">
-      <img src="https://github.com/EveningStudy/asmr-dubber/raw/HEAD/design/icon.svg" width="40" align="left" alt="" />
+      <img src="https://github.com/EveningStudy/asmr-dubber/raw/HEAD/design/icon.svg?v=2" width="40" align="left" alt="" />
       <a href="https://github.com/EveningStudy/asmr-dubber"><b>asmr-dubber</b></a>
       <img src="https://img.shields.io/github/stars/EveningStudy/asmr-dubber?style=flat&color=F778BA&logo=github&label=stars" alt="stars" /><br>
       <sub>JA / EN / ZH media → Chinese or English dubbing and subtitles, with voice cloning and vocal separation.</sub><br><br>
-      <img src="https://github.com/EveningStudy/asmr-dubber/raw/HEAD/assets/screenshots/zh/step3-done.png" width="260" alt="asmr-dubber workspace" />
+      <img src="https://github.com/EveningStudy/asmr-dubber/raw/HEAD/assets/screenshots/zh/step3-done.png?v=2" width="260" alt="asmr-dubber workspace" />
     </td>
     <td valign="top" width="33%">
       <img src="https://github.com/EveningStudy/verre/raw/HEAD/apps/desktop/icon.svg" width="40" align="left" alt="" />
