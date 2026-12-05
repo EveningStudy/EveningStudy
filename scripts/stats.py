@@ -20,6 +20,7 @@ USER = "EveningStudy"
 NAME = "Wang Zixin"
 OUT = Path(__file__).resolve().parent.parent / "profile"
 API = "https://api.github.com"
+FEATURED_REPOS = ("asmr-dubber", "verre", "books-plus")
 
 QUERY = """
 query($login: String!, $after: String) {
@@ -28,7 +29,7 @@ query($login: String!, $after: String) {
     issues { totalCount }
     repositoriesContributedTo(contributionTypes: [COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]) { totalCount }
     repositories(first: 100, after: $after, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
-      nodes { stargazerCount }
+      nodes { name stargazerCount }
       pageInfo { hasNextPage endCursor }
     }
   }
@@ -38,6 +39,7 @@ query($login: String!, $after: String) {
 # Octicons (MIT), same set the old github-readme-stats card used.
 ICONS = {
     "star": "M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25zm0 2.445L6.615 5.5a.75.75 0 01-.564.41l-3.097.45 2.24 2.184a.75.75 0 01.216.664l-.528 3.084 2.769-1.456a.75.75 0 01.698 0l2.77 1.456-.53-3.084a.75.75 0 01.216-.664l2.24-2.183-3.096-.45a.75.75 0 01-.564-.41L8 2.694v.001z",
+    "star_filled": "M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z",
     "commits": "M1.643 3.143L.427 1.927A.25.25 0 000 2.104V5.75c0 .138.112.25.25.25h3.646a.25.25 0 00.177-.427L2.715 4.215a6.5 6.5 0 11-1.18 4.458.75.75 0 10-1.493.154 8.001 8.001 0 101.6-5.684zM7.75 4a.75.75 0 01.75.75v2.992l2.028.812a.75.75 0 01-.557 1.392l-2.5-1A.75.75 0 017 8.25v-3.5A.75.75 0 017.75 4z",
     "prs": "M7.177 3.073L9.573.677A.25.25 0 0110 .854v4.792a.25.25 0 01-.427.177L7.177 3.427a.25.25 0 010-.354zM3.75 2.5a.75.75 0 100 1.5.75.75 0 000-1.5zm-2.25.75a2.25 2.25 0 113 2.122v5.256a2.251 2.251 0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zM11 2.5h-1V4h1a1 1 0 011 1v5.628a2.251 2.251 0 101.5 0V5A2.5 2.5 0 0011 2.5zm1 10.25a.75.75 0 111.5 0 .75.75 0 01-1.5 0zM3.75 12a.75.75 0 100 1.5.75.75 0 000-1.5z",
     "issues": "M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM0 8a8 8 0 1116 0A8 8 0 010 8zm9 3a1 1 0 11-2 0 1 1 0 012 0zm-.25-6.25a.75.75 0 00-1.5 0v3.5a.75.75 0 001.5 0v-3.5z",
@@ -52,8 +54,24 @@ ROWS = [
 ]
 
 THEMES = {
-    "dark": {"accent": "#F778BA", "text": "#C9D1D9", "value": "#F0F6FC", "muted": "#8B949E"},
-    "light": {"accent": "#BF3989", "text": "#434D58", "value": "#1F2328", "muted": "#6E7781"},
+    "dark": {
+        "accent": "#F778BA",
+        "text": "#C9D1D9",
+        "value": "#F0F6FC",
+        "muted": "#8B949E",
+        "pill_bg": "#2b1b27",
+        "pill_border": "#7c3a62",
+        "pill_text": "#fce4f1",
+    },
+    "light": {
+        "accent": "#BF3989",
+        "text": "#434D58",
+        "value": "#1F2328",
+        "muted": "#6E7781",
+        "pill_bg": "#fff0f7",
+        "pill_border": "#ebb3d1",
+        "pill_text": "#781c52",
+    },
 }
 
 
@@ -83,20 +101,27 @@ def call(path, body=None):
 
 def fetch():
     stars, after = 0, None
+    repo_stars = {}
     while True:
         user = call("/graphql", {"query": QUERY, "variables": {"login": USER, "after": after}})["data"]["user"]
         repos = user["repositories"]
-        stars += sum(r["stargazerCount"] for r in repos["nodes"])
+        for r in repos["nodes"]:
+            stars += r["stargazerCount"]
+            if r["name"] in FEATURED_REPOS:
+                repo_stars[r["name"]] = r["stargazerCount"]
         if not repos["pageInfo"]["hasNextPage"]:
             break
         after = repos["pageInfo"]["endCursor"]
-    return {
-        "stars": stars,
-        "commits": call("/search/commits?per_page=1&q=author:" + USER)["total_count"],
-        "prs": user["pullRequests"]["totalCount"],
-        "issues": user["issues"]["totalCount"],
-        "contributed": user["repositoriesContributedTo"]["totalCount"],
-    }
+    return (
+        {
+            "stars": stars,
+            "commits": call("/search/commits?per_page=1&q=author:" + USER)["total_count"],
+            "prs": user["pullRequests"]["totalCount"],
+            "issues": user["issues"]["totalCount"],
+            "contributed": user["repositoriesContributedTo"]["totalCount"],
+        },
+        {name: repo_stars[name] for name in FEATURED_REPOS if name in repo_stars},
+    )
 
 
 def icon(key, x, y, color, size=16):
@@ -133,20 +158,40 @@ def render(stats, updated, t):
 """
 
 
+def render_star_badge(repo, count, t):
+    text = f"{count:,}"
+    text_w = sum(3.2 if ch == "," else 6.6 for ch in text)
+    w = int(round(22.5 + text_w + 8.5))
+    cx = 22.5 + text_w / 2
+    font = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="20" viewBox="0 0 {w} 20" role="img" aria-label="{repo}: {text} stars">\n'
+        f'<rect x="0.5" y="0.5" width="{w - 1}" height="19" rx="9.5" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}"/>\n'
+        f'{icon("star_filled", 7.5, 4.2, t["accent"], 11.5)}\n'
+        f'<text x="{cx:.1f}" y="14" fill="{t["pill_text"]}" font-family="{font}" font-size="11.5" font-weight="600" text-anchor="middle">{text}</text>\n'
+        f"</svg>\n"
+    )
+
+
 def main():
     force = "--force" in sys.argv
     state_file = OUT / "stats.json"
-    old = json.loads(state_file.read_text()) if state_file.exists() else {}
-    stats = fetch()
-    if not force and old.get("stats") == stats:
+    old = json.loads(state_file.read_text(encoding="utf-8")) if state_file.exists() else {}
+    stats, repo_stars = fetch()
+    if not force and old.get("stats") == stats and old.get("repo_stars") == repo_stars:
         print("unchanged:", stats)
         return
     updated = datetime.now(timezone.utc).strftime("%d %b %Y, %H:%M UTC")
     OUT.mkdir(exist_ok=True)
     for name, theme in THEMES.items():
-        (OUT / f"stats-{name}.svg").write_text(render(stats, updated, theme))
-    state_file.write_text(json.dumps({"stats": stats, "updated": updated}, indent=2) + "\n")
-    print("rendered:", stats)
+        (OUT / f"stats-{name}.svg").write_text(render(stats, updated, theme), encoding="utf-8")
+        for repo, count in repo_stars.items():
+            (OUT / f"stars-{repo}-{name}.svg").write_text(render_star_badge(repo, count, theme), encoding="utf-8")
+    state_file.write_text(
+        json.dumps({"stats": stats, "repo_stars": repo_stars, "updated": updated}, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print("rendered:", stats, repo_stars)
 
 
 if __name__ == "__main__":

@@ -38,25 +38,25 @@ Hi there! 👋 I'm Zixin, but feel free to call me Chris. I'm a first-year **MEn
 <table>
   <tr>
     <td valign="top" width="33%">
-      <img src="https://github.com/EveningStudy/asmr-dubber/raw/HEAD/design/icon.svg?v=2" width="40" align="left" alt="" />
-      <a href="https://github.com/EveningStudy/asmr-dubber"><b>asmr-dubber</b></a>
-      <img src="https://img.shields.io/github/stars/EveningStudy/asmr-dubber?style=flat&label=%E2%98%85&labelColor=21262d&color=F778BA" alt="stars" /><br>
+      <a href="https://github.com/EveningStudy/asmr-dubber"><img src="https://github.com/EveningStudy/asmr-dubber/raw/HEAD/design/icon.svg?v=2" width="26" align="absmiddle" alt="" /></a>&nbsp;
+      <a href="https://github.com/EveningStudy/asmr-dubber"><b>asmr-dubber</b></a>&nbsp;
+      <a href="https://github.com/EveningStudy/asmr-dubber"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/EveningStudy/EveningStudy/main/profile/stars-asmr-dubber-dark.svg" /><img src="https://raw.githubusercontent.com/EveningStudy/EveningStudy/main/profile/stars-asmr-dubber-light.svg" align="absmiddle" alt="stars" /></picture></a><br><br>
       <sub>JA / EN / ZH media → Chinese or English dubbing and subtitles, with voice cloning and vocal separation.</sub><br><br>
-      <img src="https://github.com/EveningStudy/asmr-dubber/raw/HEAD/assets/screenshots/zh/step3-done.png?v=2" width="260" alt="asmr-dubber workspace" />
+      <a href="https://github.com/EveningStudy/asmr-dubber"><img src="https://github.com/EveningStudy/asmr-dubber/raw/HEAD/assets/screenshots/zh/step3-done.png?v=2" width="260" alt="asmr-dubber workspace" /></a>
     </td>
     <td valign="top" width="33%">
-      <img src="https://github.com/EveningStudy/verre/raw/HEAD/apps/desktop/icon.svg" width="40" align="left" alt="" />
-      <a href="https://github.com/EveningStudy/verre"><b>verre</b></a>
-      <img src="https://img.shields.io/github/stars/EveningStudy/verre?style=flat&label=%E2%98%85&labelColor=21262d&color=F778BA" alt="stars" /><br>
+      <a href="https://github.com/EveningStudy/verre"><img src="https://github.com/EveningStudy/verre/raw/HEAD/apps/desktop/icon.svg" width="28" align="absmiddle" alt="" /></a>&nbsp;
+      <a href="https://github.com/EveningStudy/verre"><b>verre</b></a>&nbsp;
+      <a href="https://github.com/EveningStudy/verre"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/EveningStudy/EveningStudy/main/profile/stars-verre-dark.svg" /><img src="https://raw.githubusercontent.com/EveningStudy/EveningStudy/main/profile/stars-verre-light.svg" align="absmiddle" alt="stars" /></picture></a><br><br>
       <sub>Lightweight native UI (~14 MB Rust) for Claude Code, Codex, Cursor, Antigravity &amp; 21+ ACP agents — zero injection.</sub><br><br>
-      <img src="https://github.com/EveningStudy/verre/raw/HEAD/docs/images/en/hero.webp" width="260" alt="Verre workspace" />
+      <a href="https://github.com/EveningStudy/verre"><img src="https://github.com/EveningStudy/verre/raw/HEAD/docs/images/en/hero.webp" width="260" alt="Verre workspace" /></a>
     </td>
     <td valign="top" width="33%">
-      <img src="https://github.com/EveningStudy/books-plus/raw/HEAD/design/icon.svg" width="40" align="left" alt="" />
-      <a href="https://github.com/EveningStudy/books-plus"><b>books-plus</b></a>
-      <img src="https://img.shields.io/github/stars/EveningStudy/books-plus?style=flat&label=%E2%98%85&labelColor=21262d&color=F778BA" alt="stars" /><br>
+      <a href="https://github.com/EveningStudy/books-plus"><img src="https://github.com/EveningStudy/books-plus/raw/HEAD/design/icon.svg" width="26" align="absmiddle" alt="" /></a>&nbsp;
+      <a href="https://github.com/EveningStudy/books-plus"><b>books-plus</b></a>&nbsp;
+      <a href="https://github.com/EveningStudy/books-plus"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/EveningStudy/EveningStudy/main/profile/stars-books-plus-dark.svg" /><img src="https://raw.githubusercontent.com/EveningStudy/EveningStudy/main/profile/stars-books-plus-light.svg" align="absmiddle" alt="stars" /></picture></a><br><br>
       <sub>A Windows / macOS reader that syncs with Apple Books: cloud library, progress, notes, read-aloud and desktop subtitles.</sub><br><br>
-      <img src="https://github.com/EveningStudy/books-plus/raw/HEAD/docs/assets/screenshots/library-grid.png" width="260" alt="Books+ library" />
+      <a href="https://github.com/EveningStudy/books-plus"><img src="https://github.com/EveningStudy/books-plus/raw/HEAD/docs/assets/screenshots/library-grid.png" width="260" alt="Books+ library" /></a>
     </td>
   </tr>
 </table>
